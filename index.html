@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Transition: Data Engineering to Autonomous Systems</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Slate & Sky Blue -->
+    <!-- Application Structure Plan: A single-page dashboard with a sticky side navigation for smooth scrolling between thematic sections. This non-linear structure allows the user to explore their career transition path based on their immediate interest—be it understanding the role (Career Explorer), assessing their skills (Skill Bridge), planning their education (Learning Plan), or preparing for job applications (Application Toolkit). This user-centric design is more effective than a linear report as it transforms passive reading into active planning and exploration. Key interactions include dynamic charts for data visualization, interactive diagrams for skill mapping, and filterable content for personalized learning paths. -->
+    <!-- Visualization & Content Choices: 
+        - Market Growth (Report Info) -> Goal: Inform -> Viz: Bar Chart -> Interaction: Hover for details -> Justification: Clearly shows industry growth trend -> Library: Chart.js.
+        - Skill Comparison (Report Info) -> Goal: Compare -> Viz: Radar Chart -> Interaction: Hover over points -> Justification: Provides an immediate, holistic view of skill strengths and gaps -> Library: Chart.js.
+        - Transferable Skills (Report Info) -> Goal: Organize -> Viz: Interactive Diagram (HTML/CSS) -> Interaction: Click hotspots -> Justification: Visually connects past experience to the target role in an engaging way -> Method: HTML/CSS/JS.
+        - Learning Resources (Report Info) -> Goal: Organize/Inform -> Viz: Filterable Cards -> Interaction: Click filters -> Justification: Allows user to create a personalized learning path from a large dataset -> Method: HTML/CSS/JS.
+        - Interview Questions (Report Info) -> Goal: Inform/Organize -> Viz: Interactive Flashcards -> Interaction: Click to reveal answer -> Justification: Provides an active, self-testing tool for interview prep -> Method: HTML/CSS/JS.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            /* slate-50 */
+            color: #334155;
+            /* slate-700 */
+        }
+
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+
+        .nav-link.active {
+            background-color: #0284c7;
+            /* sky-600 */
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 40vh;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+
+        .card-flip {
+            perspective: 1000px;
+        }
+
+        .card-flip-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .card-flip.flipped .card-flip-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin: 0.25rem;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50">
+
+    <div class="flex min-h-screen">
+        <!-- Sidebar Navigation -->
+        <aside class="w-64 bg-white shadow-md p-4 sticky top-0 h-screen hidden lg:flex flex-col">
+            <h1 class="text-xl font-bold text-slate-800 mb-6">Transition Roadmap</h1>
+            <nav id="desktop-nav" class="flex flex-col space-y-2">
+                <a href="#explorer" class="nav-link p-3 rounded-lg font-medium text-slate-600 hover:bg-sky-100">Career
+                    Explorer</a>
+                <a href="#skill-bridge"
+                    class="nav-link p-3 rounded-lg font-medium text-slate-600 hover:bg-sky-100">Skill Bridge</a>
+                <a href="#learning-plan"
+                    class="nav-link p-3 rounded-lg font-medium text-slate-600 hover:bg-sky-100">Learning Plan</a>
+                <a href="#toolkit"
+                    class="nav-link p-3 rounded-lg font-medium text-slate-600 hover:bg-sky-100">Application Toolkit</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-4 sm:p-6 md:p-10">
+            <header class="mb-10">
+                <h1 class="text-4xl font-bold text-slate-900">From Data to Autonomy</h1>
+                <p class="mt-2 text-lg text-slate-600">Your personalized, interactive guide to transitioning from Data
+                    Engineering to Autonomous Systems Engineering.</p>
+            </header>
+
+            <!-- Section 1: Career Explorer -->
+            <section id="explorer" class="mb-16 scroll-mt-20">
+                <h2 class="text-3xl font-bold text-slate-800 mb-6">1. Career Explorer</h2>
+                <p class="mb-8 text-slate-600 max-w-4xl">This section provides a high-level overview of the Autonomous
+                    Systems Engineering field. Explore key responsibilities, salary expectations, projected market
+                    growth, and the diverse industries where your skills will be in high demand. Use this to understand
+                    the landscape of your target career.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <h3 class="font-semibold text-slate-800 text-lg">Core Role</h3>
+                        <p class="text-sm text-slate-500 mt-2">Design, build, test, and maintain systems that operate
+                            with minimal human intervention, from self-driving cars to industrial robots.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <h3 class="font-semibold text-slate-800 text-lg">Average Base Salary (USA)</h3>
+                        <p class="text-3xl font-bold text-sky-600 mt-2">$105,864</p>
+                        <p class="text-sm text-slate-500">Total pay up to ~$123,094 with bonuses.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <h3 class="font-semibold text-slate-800 text-lg">Top Earners</h3>
+                        <p class="text-3xl font-bold text-sky-600 mt-2">$157,000+</p>
+                        <p class="text-sm text-slate-500">Based on experience, location, and company.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 mb-12">
+                    <h3 class="text-xl font-semibold text-slate-800 mb-4 text-center">Projected Robotics Market Growth
+                        (USD Billion)</h3>
+                    <div class="chart-container">
+                        <canvas id="marketGrowthChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <h3 class="text-xl font-semibold text-slate-800 mb-1">Key Industries & Top Companies</h3>
+                    <p class="text-slate-500 mb-6">The demand for autonomous systems spans numerous sectors. Click an
+                        industry below to see some of the leading companies in that space.</p>
+                    <div id="industry-filters" class="flex flex-wrap gap-2 mb-6"></div>
+                    <div id="company-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Skill Bridge -->
+            <section id="skill-bridge" class="mb-16 scroll-mt-20">
+                <h2 class="text-3xl font-bold text-slate-800 mb-6">2. Skill Bridge Analysis</h2>
+                <p class="mb-8 text-slate-600 max-w-4xl">This is where your unique background shines. The chart below
+                    visualizes how your existing expertise in Data Engineering, Electrical Engineering, and Computer
+                    Science aligns with the core competencies of an Autonomous Systems Engineer. This helps you quickly
+                    identify your strengths and the key areas for skill development.</p>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 mb-12">
+                    <h3 class="text-xl font-semibold text-slate-800 mb-4 text-center">Skill Comparison: Your Foundation
+                        vs. Target Role</h3>
+                    <div class="chart-container">
+                        <canvas id="skillRadarChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <h3 class="text-xl font-semibold text-slate-800 mb-1">Your Interdisciplinary Advantage</h3>
+                    <p class="text-slate-500 mb-8">Your background provides a powerful combination of skills. Click on
+                        each discipline to see how your knowledge directly transfers to the world of autonomous systems.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div id="transferable-skill-card-data"
+                            class="bg-sky-100 p-6 rounded-lg text-center cursor-pointer hover:shadow-lg transition-shadow">
+                            <h4 class="text-lg font-bold text-sky-800">Data Engineering</h4>
+                            <p class="text-sky-700 mt-1">Click to see transferable skills</p>
+                        </div>
+                        <div id="transferable-skill-card-ee"
+                            class="bg-slate-100 p-6 rounded-lg text-center cursor-pointer hover:shadow-lg transition-shadow">
+                            <h4 class="text-lg font-bold text-slate-800">Electrical Engineering</h4>
+                            <p class="text-slate-700 mt-1">Click to see transferable skills</p>
+                        </div>
+                        <div id="transferable-skill-card-cs"
+                            class="bg-slate-100 p-6 rounded-lg text-center cursor-pointer hover:shadow-lg transition-shadow">
+                            <h4 class="text-lg font-bold text-slate-800">Computer Science (MS)</h4>
+                            <p class="text-slate-700 mt-1">Click to see transferable skills</p>
+                        </div>
+                    </div>
+                    <div id="skill-details" class="mt-6 p-6 bg-gray-50 rounded-lg min-h-[150px]">
+                        <h4 id="skill-details-title" class="font-bold text-lg text-slate-800"></h4>
+                        <ul id="skill-details-list" class="list-disc list-inside mt-2 text-slate-600 space-y-1"></ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Learning Plan -->
+            <section id="learning-plan" class="mb-16 scroll-mt-20">
+                <h2 class="text-3xl font-bold text-slate-800 mb-6">3. Personalized Learning Plan</h2>
+                <p class="mb-8 text-slate-600 max-w-4xl">To bridge the identified skill gaps, a focused learning
+                    strategy is essential. This section provides a curated list of high-impact online courses,
+                    professional certifications, and hands-on project ideas. Use the filters to tailor the list to your
+                    specific learning goals.</p>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <div id="learning-filters" class="flex flex-wrap gap-2 mb-6 border-b pb-4"></div>
+                    <div id="learning-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                </div>
+            </section>
+
+            <!-- Section 4: Application Toolkit -->
+            <section id="toolkit" class="scroll-mt-20">
+                <h2 class="text-3xl font-bold text-slate-800 mb-6">4. Application Toolkit</h2>
+                <p class="mb-8 text-slate-600 max-w-4xl">Prepare for your job search with these practical tools. This
+                    section helps you craft a compelling professional narrative, build a standout portfolio, and
+                    confidently navigate the interview process. Use the interactive flashcards to test your knowledge on
+                    common interview questions.</p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <h3 class="text-xl font-semibold text-slate-800 mb-4">Resume & Portfolio Keywords</h3>
+                        <p class="text-slate-500 mb-4">Integrate these keywords into your resume, LinkedIn, and
+                            portfolio to align with recruiter searches and automated screening systems (ATS).</p>
+                        <div id="keyword-tags" class="flex flex-wrap gap-2"></div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <h3 class="text-xl font-semibold text-slate-800 mb-4">Interview Prep Flashcards</h3>
+                        <div id="interview-filters" class="flex flex-wrap gap-2 mb-4"></div>
+                        <div id="flashcard-container" class="h-64">
+                            <div class="card-flip h-full w-full">
+                                <div class="card-flip-inner rounded-lg shadow-md">
+                                    <div id="flashcard-front"
+                                        class="card-face card-front bg-sky-500 text-white rounded-lg">
+                                        <p class="text-center font-semibold">Select a category to start practicing!</p>
+                                    </div>
+                                    <div id="flashcard-back"
+                                        class="card-face card-back bg-white border-2 border-sky-500 rounded-lg text-left">
+                                        <p class="text-sm text-slate-600"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button id="next-question-btn"
+                            class="mt-4 w-full bg-sky-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-sky-700 transition-colors disabled:bg-slate-300">Next
+                            Question</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const appData = {
+                marketGrowth: {
+                    years: [2017, 2025],
+                    values: [37.81, 158.21]
+                },
+                industries: [
+                    { name: "Automotive/AV", companies: ["Tesla", "Volvo", "Mobileye", "Applied Intuition"] },
+                    { name: "Industrial/Logistics", companies: ["Boston Dynamics", "ASI"] },
+                    { name: "Drones/Aerospace", companies: ["Skydio", "AeroVironment", "Shield AI"] },
+                    { name: "Agriculture", companies: ["John Deere", "CNH Industrial", "Trimble"] },
+                    { name: "Space Robotics", companies: ["SpaceX", "MDA", "Astrobotic"] }
+                ],
+                skills: {
+                    labels: ["Robotics Frameworks (ROS)", "AI/ML", "Computer Vision/SLAM", "Sensor Fusion", "Control Theory", "Embedded/RTOS", "C++"],
+                    foundation: [2, 6, 4, 5, 7, 8, 5],
+                    target: [9, 9, 8, 9, 8, 9, 9]
+                },
+                transferableSkills: {
+                    data: {
+                        title: "From Data Engineering",
+                        skills: [
+                            "Data Pipelines: Managing high-volume sensor data streams.",
+                            "Big Data Tech (Spark): Processing raw sensor data for ML models.",
+                            "Data Analysis: Interpreting simulation results and system performance.",
+                            "Python Mastery: Ideal for prototyping, data analysis, and ML in robotics.",
+                            "Cloud Computing (AWS): Deploying and managing cloud-based autonomy platforms."
+                        ]
+                    },
+                    ee: {
+                        title: "From Electrical Engineering",
+                        skills: [
+                            "Circuits & Electronics: Understanding embedded hardware components.",
+                            "Sensor Physics: Deeply comprehending how LiDAR, radar, etc., acquire data.",
+                            "Control Systems: Foundational principles for robot motion and stability.",
+                            "Hardware-Software Interface: Diagnosing issues at the physical-digital boundary.",
+                            "Embedded Systems Design: Low-level software for microcontrollers."
+                        ]
+                    },
+                    cs: {
+                        title: "From Computer Science (MS)",
+                        skills: [
+                            "Algorithms & Data Structures: Developing efficient path planning and perception code.",
+                            "AI/ML Principles: Implementing decision-making and learning capabilities.",
+                            "Operating Systems (RTOS): Managing resources for deterministic, real-time behavior.",
+                            "Software Engineering: Designing robust and scalable software architectures.",
+                            "Probability & Statistics: Essential for sensor fusion (e.g., Kalman Filters)."
+                        ]
+                    }
+                },
+                learningResources: [
+                    { id: 1, type: "Course", category: "ROS", title: "Hello (Real) World with ROS", platform: "edX", desc: "Covers ROS fundamentals, navigation, manipulation, and vision in Gazebo simulation." },
+                    { id: 2, type: "Course", category: "Sensor Fusion", title: "Principles of Sensing for Autonomy", platform: "Stanford Online", desc: "Deep dive into GPS, IMU, Camera, Radar, LiDAR and fusion techniques." },
+                    { id: 3, type: "Course", category: "Embedded/RTOS", title: "Real-Time Embedded Systems", platform: "Coursera", desc: "Specialization covering real-time design, POSIX threads, and embedded software." },
+                    { id: 4, type: "Course", category: "C++", title: "C++ for Robotics", platform: "The Construct AI", desc: "Practical C++ basics up to OOP with robot simulation projects." },
+                    { id: 5, type: "Certification", category: "Systems", title: "INCOSE Systems Engineering (ASEP)", platform: "INCOSE", desc: "Validates theoretical knowledge for new systems engineers." },
+                    { id: 6, type: "Project", category: "ROS", title: "Mobile Robot Navigation", platform: "Self-Study", desc: "Implement SLAM and path planning in Gazebo using a simulated Turtlebot." },
+                    { id: 7, type: "Project", category: "Computer Vision", title: "Robotic Arm Pick-and-Place", platform: "Self-Study", desc: "Use OpenCV for object detection to guide a robotic arm in simulation." },
+                    { id: 8, type: "Project", category: "Embedded/RTOS", title: "Real-Time Sensor Processor", platform: "Self-Study", desc: "Use a microcontroller (e.g., STM32) and an RTOS to process IMU data in real-time." },
+                ],
+                keywords: ["ROS", "Gazebo", "Sensor Fusion", "Kalman Filter", "SLAM", "Computer Vision", "Machine Learning", "Deep Learning", "Control Systems", "Path Planning", "C++", "Python", "Embedded Systems", "RTOS", "Autonomous Navigation"],
+                interviewQuestions: [
+                    { category: "Sensors & Perception", q: "Explain sensor fusion and its application in autonomous systems.", a: "Key Concepts: Kalman Filter, Particle Filter, Bayesian Filters, complementary strengths of LiDAR, Camera, Radar, IMU, GPS. Discuss multi-sensor calibration and synchronization challenges." },
+                    { category: "Sensors & Perception", q: "Explain the role of SLAM in autonomous systems.", a: "Key Concepts: Simultaneous Localization and Mapping. Discuss creating a map of an unknown environment while simultaneously keeping track of the agent's location within it. Mention common algorithms like GMapping, Hector, or Cartographer." },
+                    { category: "Control & Navigation", q: "How do PID and MPC controllers differ in autonomous control?", a: "Key Concepts: Proportional-Integral-Derivative (feedback loop) vs. Model Predictive Control (optimization-based, predictive). Discuss PID's simplicity vs. MPC's ability to handle constraints and non-linear systems." },
+                    { category: "Control & Navigation", q: "What strategies do you use for path planning?", a: "Key Concepts: Global vs. local planning. Mention algorithms like Dijkstra's, A* (for global paths) and Dynamic Window Approach (DWA) or RRT (for local obstacle avoidance)." },
+                    { category: "Software & Systems", q: "Describe your experience with middleware like ROS.", a: "Key Concepts: Nodes, Topics, Services, Actions, Messages. Explain how ROS facilitates communication between different software components of a robot. Mention tools like rviz and Gazebo." },
+                    { category: "Software & Systems", q: "What is the importance of simulation in testing?", a: "Key Concepts: Safety, cost-effectiveness, and rapid iteration. Discuss Software-in-the-loop (SIL) and Hardware-in-the-loop (HIL) testing. Mention simulators like Gazebo or CARLA." },
+                    { category: "Behavioral", q: "Describe a challenging technical problem you faced in a robotics project.", a: "Key Concepts: Use the STAR method (Situation, Task, Action, Result). Focus on your analytical approach, the steps you took, the solution, and what you learned. Quantify the result if possible." },
+                    { category: "Behavioral", q: "How do you ensure the reliability and safety of a robotic system?", a: "Key Concepts: Redundancy, fail-safes, rigorous testing protocols, risk assessment, and following safety standards (e.g., ISO 26262 for automotive). Discuss debugging strategies for complex systems." }
+                ]
+            };
+
+            // Section 1: Career Explorer
+            const marketCtx = document.getElementById('marketGrowthChart').getContext('2d');
+            new Chart(marketCtx, {
+                type: 'bar',
+                data: {
+                    labels: appData.marketGrowth.years.map(String),
+                    datasets: [{
+                        label: 'Market Size (USD Billion)',
+                        data: appData.marketGrowth.values,
+                        backgroundColor: 'rgba(2, 132, 199, 0.6)', // sky-600
+                        borderColor: 'rgba(2, 132, 199, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: { display: true, text: 'USD Billions' }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+
+            const industryFiltersContainer = document.getElementById('industry-filters');
+            const companyGrid = document.getElementById('company-grid');
+            let activeIndustry = 'Automotive/AV';
+
+            function renderCompanies() {
+                companyGrid.innerHTML = '';
+                const industry = appData.industries.find(i => i.name === activeIndustry);
+                if (industry) {
+                    industry.companies.forEach(company => {
+                        const div = document.createElement('div');
+                        div.className = 'bg-slate-100 p-3 rounded-lg text-center text-sm font-medium text-slate-700';
+                        div.textContent = company;
+                        companyGrid.appendChild(div);
+                    });
+                }
+            }
+
+            appData.industries.forEach(industry => {
+                const button = document.createElement('button');
+                button.textContent = industry.name;
+                button.className = 'px-4 py-2 text-sm font-semibold rounded-full transition-colors';
+                if (industry.name === activeIndustry) {
+                    button.classList.add('bg-sky-600', 'text-white');
+                } else {
+                    button.classList.add('bg-white', 'text-slate-600', 'hover:bg-sky-100', 'border');
+                }
+                button.addEventListener('click', () => {
+                    activeIndustry = industry.name;
+                    document.querySelectorAll('#industry-filters button').forEach(btn => {
+                        btn.classList.remove('bg-sky-600', 'text-white');
+                        btn.classList.add('bg-white', 'text-slate-600', 'hover:bg-sky-100', 'border');
+                    });
+                    button.classList.add('bg-sky-600', 'text-white');
+                    button.classList.remove('bg-white', 'text-slate-600', 'hover:bg-sky-100', 'border');
+                    renderCompanies();
+                });
+                industryFiltersContainer.appendChild(button);
+            });
+            renderCompanies();
+
+            // Section 2: Skill Bridge
+            const radarCtx = document.getElementById('skillRadarChart').getContext('2d');
+            new Chart(radarCtx, {
+                type: 'radar',
+                data: {
+                    labels: appData.skills.labels,
+                    datasets: [
+                        {
+                            label: 'Your Foundation',
+                            data: appData.skills.foundation,
+                            backgroundColor: 'rgba(100, 116, 139, 0.2)', // slate-500
+                            borderColor: 'rgba(100, 116, 139, 1)',
+                            pointBackgroundColor: 'rgba(100, 116, 139, 1)',
+                            pointBorderColor: '#fff',
+                            pointHoverBackgroundColor: '#fff',
+                            pointHoverBorderColor: 'rgba(100, 116, 139, 1)'
+                        },
+                        {
+                            label: 'Target Skills',
+                            data: appData.skills.target,
+                            backgroundColor: 'rgba(2, 132, 199, 0.2)', // sky-600
+                            borderColor: 'rgba(2, 132, 199, 1)',
+                            pointBackgroundColor: 'rgba(2, 132, 199, 1)',
+                            pointBorderColor: '#fff',
+                            pointHoverBackgroundColor: '#fff',
+                            pointHoverBorderColor: 'rgba(2, 132, 199, 1)'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    elements: { line: { tension: 0.1 } },
+                    scales: {
+                        r: {
+                            angleLines: { display: true },
+                            suggestedMin: 0,
+                            suggestedMax: 10,
+                            pointLabels: { font: { size: 11 } },
+                            ticks: { stepSize: 2 }
+                        }
+                    }
+                }
+            });
+
+            const skillCardData = document.getElementById('transferable-skill-card-data');
+            const skillCardEE = document.getElementById('transferable-skill-card-ee');
+            const skillCardCS = document.getElementById('transferable-skill-card-cs');
+            const skillDetailsTitle = document.getElementById('skill-details-title');
+            const skillDetailsList = document.getElementById('skill-details-list');
+
+            function updateSkillDetails(skillKey) {
+                const skillData = appData.transferableSkills[skillKey];
+                skillDetailsTitle.textContent = skillData.title;
+                skillDetailsList.innerHTML = '';
+                skillData.skills.forEach(skill => {
+                    const li = document.createElement('li');
+                    li.textContent = skill;
+                    skillDetailsList.appendChild(li);
+                });
+            }
+
+            function setActiveCard(activeCard) {
+                [skillCardData, skillCardEE, skillCardCS].forEach(card => {
+                    card.classList.remove('bg-sky-100');
+                    card.classList.add('bg-slate-100');
+                });
+                activeCard.classList.add('bg-sky-100');
+                activeCard.classList.remove('bg-slate-100');
+            }
+
+            skillCardData.addEventListener('click', () => { updateSkillDetails('data'); setActiveCard(skillCardData); });
+            skillCardEE.addEventListener('click', () => { updateSkillDetails('ee'); setActiveCard(skillCardEE); });
+            skillCardCS.addEventListener('click', () => { updateSkillDetails('cs'); setActiveCard(skillCardCS); });
+            updateSkillDetails('data');
+
+            // Section 3: Learning Plan
+            const learningFiltersContainer = document.getElementById('learning-filters');
+            const learningGrid = document.getElementById('learning-grid');
+            let activeLearningFilters = ['All'];
+
+            const learningCategories = ['All', 'Course', 'Project', 'Certification', 'ROS', 'Sensor Fusion', 'Embedded/RTOS', 'C++', 'Computer Vision', 'Systems'];
+
+            function renderLearningResources() {
+                learningGrid.innerHTML = '';
+                let filteredResources = appData.learningResources;
+
+                if (!activeLearningFilters.includes('All')) {
+                    filteredResources = appData.learningResources.filter(resource => {
+                        return activeLearningFilters.some(filter =>
+                            resource.type === filter || resource.category === filter
+                        );
+                    });
+                }
+
+                filteredResources.forEach(resource => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-slate-50 p-4 rounded-lg border border-slate-200 flex flex-col';
+                    card.innerHTML = `
+                <div class="flex-grow">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-bold text-slate-800">${resource.title}</h4>
+                        <span class="tag ${resource.type === 'Course' ? 'bg-sky-100 text-sky-800' : resource.type === 'Project' ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800'}">${resource.type}</span>
+                    </div>
+                    <p class="text-sm text-slate-500 mb-3">${resource.desc}</p>
+                </div>
+                <div class="flex justify-between items-center mt-auto pt-3 border-t border-slate-200">
+                    <span class="text-xs font-semibold text-slate-400">${resource.platform}</span>
+                    <span class="tag bg-slate-200 text-slate-600">${resource.category}</span>
+                </div>
+            `;
+                    learningGrid.appendChild(card);
+                });
+            }
+
+            learningCategories.forEach(category => {
+                const button = document.createElement('button');
+                button.textContent = category;
+                button.dataset.filter = category;
+                button.className = 'px-3 py-1 text-sm font-semibold rounded-full transition-colors border';
+                if (activeLearningFilters.includes(category)) {
+                    button.classList.add('bg-sky-600', 'text-white', 'border-sky-600');
+                } else {
+                    button.classList.add('bg-white', 'text-slate-600', 'hover:bg-sky-100');
+                }
+                button.addEventListener('click', () => {
+                    const filter = button.dataset.filter;
+                    if (filter === 'All') {
+                        activeLearningFilters = ['All'];
+                    } else {
+                        if (activeLearningFilters.includes('All')) {
+                            activeLearningFilters = [];
+                        }
+                        if (activeLearningFilters.includes(filter)) {
+                            activeLearningFilters = activeLearningFilters.filter(f => f !== filter);
+                            if (activeLearningFilters.length === 0) {
+                                activeLearningFilters = ['All'];
+                            }
+                        } else {
+                            activeLearningFilters.push(filter);
+                        }
+                    }
+                    document.querySelectorAll('#learning-filters button').forEach(btn => {
+                        if (activeLearningFilters.includes(btn.dataset.filter)) {
+                            btn.classList.add('bg-sky-600', 'text-white', 'border-sky-600');
+                            btn.classList.remove('bg-white', 'text-slate-600', 'hover:bg-sky-100');
+                        } else {
+                            btn.classList.remove('bg-sky-600', 'text-white', 'border-sky-600');
+                            btn.classList.add('bg-white', 'text-slate-600', 'hover:bg-sky-100');
+                        }
+                    });
+                    renderLearningResources();
+                });
+                learningFiltersContainer.appendChild(button);
+            });
+            renderLearningResources();
+
+            // Section 4: Toolkit
+            const keywordContainer = document.getElementById('keyword-tags');
+            appData.keywords.forEach(keyword => {
+                const tag = document.createElement('span');
+                tag.className = 'tag bg-slate-200 text-slate-700';
+                tag.textContent = keyword;
+                keywordContainer.appendChild(tag);
+            });
+
+            const interviewFiltersContainer = document.getElementById('interview-filters');
+            const flashcardContainer = document.querySelector('.card-flip');
+            const flashcardFront = document.getElementById('flashcard-front');
+            const flashcardBack = document.getElementById('flashcard-back');
+            const nextQuestionBtn = document.getElementById('next-question-btn');
+
+            let activeInterviewCategory = null;
+            let currentQuestions = [];
+            let questionIndex = 0;
+
+            const interviewCategories = [...new Set(appData.interviewQuestions.map(q => q.category))];
+
+            function showQuestion() {
+                if (currentQuestions.length === 0) return;
+                flashcardContainer.classList.remove('flipped');
+                setTimeout(() => {
+                    const q = currentQuestions[questionIndex];
+                    flashcardFront.innerHTML = `<p class="text-center font-semibold">${q.q}</p><span class="text-xs mt-4 opacity-80">(Click to reveal answer)</span>`;
+                    flashcardBack.innerHTML = `<p class="text-sm text-slate-600">${q.a}</p>`;
+                }, 300);
+            }
+
+            interviewCategories.forEach(category => {
+                const button = document.createElement('button');
+                button.textContent = category;
+                button.dataset.category = category;
+                button.className = 'px-3 py-1 text-xs font-semibold rounded-full transition-colors border';
+                button.classList.add('bg-white', 'text-slate-600', 'hover:bg-sky-100');
+
+                button.addEventListener('click', () => {
+                    activeInterviewCategory = category;
+                    document.querySelectorAll('#interview-filters button').forEach(btn => {
+                        btn.classList.remove('bg-sky-600', 'text-white', 'border-sky-600');
+                        btn.classList.add('bg-white', 'text-slate-600', 'hover:bg-sky-100');
+                    });
+                    button.classList.add('bg-sky-600', 'text-white', 'border-sky-600');
+
+                    currentQuestions = appData.interviewQuestions.filter(q => q.category === activeInterviewCategory);
+                    questionIndex = 0;
+                    showQuestion();
+                    nextQuestionBtn.disabled = false;
+                });
+                interviewFiltersContainer.appendChild(button);
+            });
+
+            flashcardContainer.addEventListener('click', () => {
+                if (activeInterviewCategory) {
+                    flashcardContainer.classList.toggle('flipped');
+                }
+            });
+
+            nextQuestionBtn.addEventListener('click', () => {
+                if (currentQuestions.length > 0) {
+                    questionIndex = (questionIndex + 1) % currentQuestions.length;
+                    showQuestion();
+                }
+            });
+            nextQuestionBtn.disabled = true;
+
+
+            // Navigation scrollspy
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href').substring(1) === entry.target.id) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, { rootMargin: "-50% 0px -50% 0px" });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+        });
+    </script>
+</body>
+
+</html>
